@@ -197,6 +197,9 @@
   const SUPABASE_URL = "https://mpqxovtheecoqbermucw.supabase.co";
   const SUPABASE_KEY = "sb_publishable_KjsZpTVoyV1J5I2371siYg_sSMjRnaQ";
 
+  // «Esta turma já participou no projeto?» (ver escolas.js)
+  const anterior = ONREAL_anterior({ campos: ["agrupamento","escola","turma"], depois: document.getElementById("nalunos") });
+
   let momento = "PRE";
   let guardado = false;
 
@@ -287,6 +290,11 @@
       return;
     }
 
+    if(anterior.valor() === null){
+      msg.textContent = "Falta dizer se esta turma já participou no projeto."; msg.className = "msg err"; anterior.falta();
+      return;
+    }
+
     const payload = {
       agrupamento: agrupamento.toUpperCase(),
       turma: turma,
@@ -294,6 +302,7 @@
       data_sessao: dataSessao
     };
     if(escola) payload.escola = escola;
+    if(anterior.valor()) payload.intervencao_anterior = anterior.valor();
     const nAlunos = parseInt(document.getElementById("nalunos").value, 10);
     if(nAlunos > 0) payload.n_alunos = nAlunos;
     keys.forEach(k=>{
@@ -319,7 +328,7 @@
       let res = await enviar(payload);
       // Se a base de dados recusar um destes campos, envia sem ele — o registo nunca se perde
       const menos = Object.assign({}, payload);
-      for(const k of ["escola","n_alunos"]) if(!res.ok && k in menos){ delete menos[k]; res = await enviar(menos); }
+      for(const k of ["intervencao_anterior","escola","n_alunos"]) if(!res.ok && k in menos){ delete menos[k]; res = await enviar(menos); }
       if(!res.ok){ throw new Error(await res.text()); }
       guardado = true; falhas = 0; document.getElementById("copia").hidden = true;
       msg.textContent = "✓ Dados enviados. Registo guardado. Não é preciso registar de novo este momento.";
