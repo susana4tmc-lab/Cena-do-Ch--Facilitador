@@ -197,7 +197,7 @@
   const SUPABASE_URL = "https://mpqxovtheecoqbermucw.supabase.co";
   const SUPABASE_KEY = "sb_publishable_KjsZpTVoyV1J5I2371siYg_sSMjRnaQ";
 
-  // «Esta turma já participou no projeto?» (ver escolas.js)
+  // «Existem intervenções anteriores desta turma?» (ver escolas.js)
   const anterior = ONREAL_anterior({ campos: ["agrupamento","escola","turma"], depois: document.getElementById("nalunos") });
 
   let momento = "PRE";
@@ -291,7 +291,7 @@
     }
 
     if(anterior.valor() === null){
-      msg.textContent = "Falta dizer se algum aluno já participou no projeto."; msg.className = "msg err"; anterior.falta();
+      msg.textContent = "Falta dizer se existem intervenções anteriores desta turma."; msg.className = "msg err"; anterior.falta();
       return;
     }
 
