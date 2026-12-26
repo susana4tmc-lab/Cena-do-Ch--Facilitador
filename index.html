@@ -200,6 +200,9 @@
   // «Existem intervenções anteriores desta turma?» (ver escolas.js)
   const anterior = ONREAL_anterior({ campos: ["agrupamento","escola","turma"], depois: document.getElementById("nalunos") });
 
+  // Sem o cabeçalho completo, não se assinalam estratégias nem se regista (ver escolas.js)
+  ONREAL_cabecalho({ campos: ["agrupamento","escola","turma"], data: "datasessao", n: "nalunos", anterior, zonas: ".strategy, #submitBtn" });
+
   let momento = "PRE";
   let guardado = false;
 
